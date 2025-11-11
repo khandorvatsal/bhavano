@@ -3,28 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Vaibhav!</title>
+  <title>Happy Birthday, Vaibhav!</title>
+  <meta name="description" content="Unlock a birthday surprise by solving a tiny coding instruction." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="confetti"></canvas>
+  <main class="container">
+    <h1>Happy Birthday, Vaibhav! 🎉</h1>
 
-  <div class="container">
-    <h1 class="title">🎉 Happy Birthday, <span>Vaibhav!</span> 🥳</h1>
-
-    <p class="message">
-      Wishing you a fantastic year ahead filled with success, laughter, and adventures!  
-      Hope your day is as amazing as you are, brother! 💪🎂
-    </p>
-
-    <button id="celebrate-btn">Celebrate 🎊</button>
-  </div>
-
-  <audio 
-    id="yay-sound" 
-    src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a45a17d7.mp3?filename=happy-birthday-122626.mp3">
-  </audio>
-
+    <section class="panel center">
+      <p class="hint">Solve this simple coding instruction to continue</p>
+      <p><strong>Instruction:</strong> In JavaScript, what is the exact output of <code>['B','A'].join('')</code>?</p>
+      <div class="row" style="margin-top:10px">
+        <input id="puzzle-input" class="input" type="text" placeholder="type exact output" autocomplete="off" />
+        <button id="go-btn" class="btn primary">Continue</button>
+      </div>
+      <p id="puzzle-msg" class="msg" aria-live="polite"></p>
+    </section>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>

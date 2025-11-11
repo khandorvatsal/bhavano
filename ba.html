@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BA Floor // Celebrate</title>
+  <link rel="stylesheet" href="ba.css" />
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Birthday Rally, Vaibhav! 🎉</h1>
+      <p>From requirements to returns — keep being bullish on insights and life.</p>
+      <a class="btn" href="index.html">Back</a>
+    </section>
+    <section class="facts">
+      <article>
+        <h3>Market Mantra</h3>
+        <p>Diversify, stay patient, and let compounding do the heavy lifting.</p>
+      </article>
+      <article>
+        <h3>Today’s Mood</h3>
+        <p>Green candles. Clear narratives. Strong conviction. 📈</p>
+      </article>
+      <article>
+        <h3>Focus</h3>
+        <p>Ask crisp questions, define success, measure impact.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // minimal confetti on load
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const DPR = Math.max(1, Math.min(2, window.devicePixelRatio||1));
+    function resize(){
+      canvas.width = Math.floor(innerWidth * DPR);
+      canvas.height = Math.floor(innerHeight * DPR);
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+    }
+    addEventListener('resize', resize); resize();
+
+    const pieces = [];
+    const colors = ['#34d399','#60a5fa','#fbbf24','#f472b6','#a78bfa'];
+    function spawn(n=180){
+      for (let i=0;i<n;i++){
+        pieces.push({
+          x: Math.random()*canvas.width,
+          y: Math.random()*-canvas.height*0.5,
+          s: (Math.random()*5+3)*DPR,
+          c: colors[(Math.random()*colors.length)|0],
+          vy: (Math.random()*2+1)*DPR,
+          rot: Math.random()*360,
+          vr: Math.random()*10-5
+        });
+      }
+    }
+
+    function tick(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for (const p of pieces){
+        p.y += p.vy; p.rot += p.vr;
+        if (p.y > canvas.height + 10*DPR){ p.y = -10*DPR; p.x = Math.random()*canvas.width; }
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s); ctx.restore();
+      }
+      requestAnimationFrame(tick);
+    }
+    spawn(220); tick();
+  </script>
+</body>
+</html>
